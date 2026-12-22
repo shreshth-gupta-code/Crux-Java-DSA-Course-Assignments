@@ -1,0 +1,23 @@
+package assignment_2;
+
+import java.util.Scanner;
+
+public class ChewbaccaandNumber {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		long n = sc.nextLong();
+		long res = 0;
+		int pos = 0;
+		while(n > 0) {
+			long rem = n%10 > 9 - (n%10) ? 9 - n%10 : n%10;
+			res += (rem*Math.pow(10, pos));
+			n /= 10;
+		}
+		System.out.println(res);
+		sc.close();
+
+	}
+
+}

@@ -1,0 +1,48 @@
+package assignment_3;
+
+import java.util.Scanner;
+
+public class MaximumCircularSum {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int tt = sc.nextInt();
+		for(int tc = 0;tc < tt;tc++) {
+			int n = sc.nextInt();
+			int[] arr = new int[n];
+			for(int i = 0;i < n;i++) {
+				arr[i] = sc.nextInt();
+			}
+			System.out.println(maxCircularSum(arr));
+		}
+		sc.close();
+
+	}
+	
+	static int maxCircularSum(int[] arr) {
+		
+		int n = arr.length;
+		int maxnegsum = 0;
+		int negsum = 0;
+		int maxsum = 0;
+		int nc = 0;
+		int maxele = arr[0];
+		for(int i = 0;i < n;i++) {
+			maxsum += arr[i];
+			maxele = Math.max(maxele, arr[i]);
+			if(arr[i] < 0) {
+				negsum += arr[i];
+				nc++;
+			} else {
+				maxnegsum = Math.min(negsum, maxnegsum);
+				negsum = 0;
+			}
+		}
+		if(n == nc) return maxele;
+		maxnegsum = Math.min(maxnegsum, negsum);
+		return Math.max(maxele, (maxsum-maxnegsum));
+		
+	}
+
+}

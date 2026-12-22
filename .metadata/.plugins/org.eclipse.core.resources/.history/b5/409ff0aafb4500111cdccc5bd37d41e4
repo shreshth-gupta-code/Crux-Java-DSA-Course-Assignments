@@ -1,0 +1,16 @@
+package assignment_1;
+import java.util.Scanner;
+
+public class PatternRhombus {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int row = 1;
+		int space = n-1;
+		sc.close();
+
+	}
+
+}

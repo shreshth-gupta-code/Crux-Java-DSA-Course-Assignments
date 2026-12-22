@@ -1,0 +1,33 @@
+package assignment_2;
+
+import java.util.Scanner;
+
+public class Conversion {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int sb = sc.nextInt();
+		int db = sc.nextInt();
+		int sn = sc.nextInt();
+		int dn = conbase(sb, db, sn);
+		System.out.println(dn);
+		sc.close();
+
+	}
+	
+	static int conbase(int sb, int db, int sn) {
+		
+		int dn = 0;
+		int b = 1;
+		while(sn > 0) {
+			int rem = sn%db;
+			dn += rem*b;
+			sn /= db;
+			b *= sb;
+		}
+		return dn;
+		
+	}
+
+}

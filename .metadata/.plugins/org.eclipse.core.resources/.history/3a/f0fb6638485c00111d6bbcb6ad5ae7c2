@@ -1,0 +1,44 @@
+package assignment_2;
+
+import java.util.Scanner;
+
+public class IsArmstrongNumber {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		System.out.println(isarmstrong(n));
+		sc.close();
+
+	}
+	
+	static int noofdigit(int n) {
+		
+		int d = 0;
+		while(n > 0) {
+			d++;
+			n /= 10;
+		}
+		return d;
+		
+	}
+	
+	static boolean isarmstrong(int n) {
+		
+		int n1 = n;
+		int n2 = 0;
+		int d = noofdigit(n);
+		while(n > 0) {
+			int rem = n%10;
+			n2 += Math.pow(rem, d);
+		}
+		if(n2 == n1) {
+			return true;
+		} else {
+			return false;
+		}
+		
+	}
+
+}
