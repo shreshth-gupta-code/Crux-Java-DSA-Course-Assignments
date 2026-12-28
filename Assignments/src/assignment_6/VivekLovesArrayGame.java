@@ -38,75 +38,48 @@ public class VivekLovesArrayGame {
 			
 		}
 		
-		int tot = 0;
+		long tot = 0l;
+		
 		for(int i = s;i <= e;i++) {
 			
 			tot += arr[i];
 			
 		}
 		
-		int ls = arr[s];
-		int rs = arr[e];
-		int i = s+1;
-		int j = e-1;
-		
-		while(i <= j) {
-			
-			if(ls > rs) {
-				
-				rs += arr[j];
-				j--;
-				
-			} else if(ls < rs) {
-				
-				ls += arr[i];
-				i++;
-				
-			} else {
-				
-				ls += arr[i];
-				i++;
-				rs += arr[j];
-				j--;
-				
-			}
-			
-		}
-		
-		if((ls + rs) != tot) {
+		if(tot % 2 != 0) {
 			
 			return 0;
 			
-		} else if(ls != rs) {
-			
-			return 0;
-			
-		} else {
-			
-			if(i - j == 1) {
-				
-				ls = arrayGamePoint(arr, s, j);
-				rs = arrayGamePoint(arr, i, e);
-				
-			} else {
-				
-				if(i - s > e - i) {
-					
-					ls = arrayGamePoint(arr, s, j-1);
-					rs = arrayGamePoint(arr, i, e);
-					
-				} else {
-					
-					ls = arrayGamePoint(arr, s, j);
-					rs = arrayGamePoint(arr, i+1, e);
-					
-				}
-				
-			}
-			
-			return 1 + (ls > rs? ls:rs);
-			
 		}
+		
+		long ls = 0l;
+
+	    int pos = s;
+
+	    for(int i = s; i < e;i++) {
+
+	        ls += arr[i];
+
+	        if(ls == tot-ls) {
+
+	            pos = i;
+	            break;
+
+	        }
+
+	    }
+	    
+	    if(ls != tot-ls) {
+	    	
+	    	return 0;
+	    	
+	    }
+
+	    int l = arrayGamePoint(arr, s, pos);
+
+	    int r = arrayGamePoint(arr, pos+1, e);
+
+	    return 1 + (l > r ? l : r);
 		
 	}
 

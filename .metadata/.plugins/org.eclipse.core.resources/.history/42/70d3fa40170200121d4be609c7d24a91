@@ -1,0 +1,79 @@
+package assignment_6;
+
+import java.util.Scanner;
+
+public class VivekLovesArrayGame {
+
+	public static void main(String[] args) {
+
+		Scanner sc = new Scanner(System.in);
+		
+		int tt = sc.nextInt();
+		
+		for(int t = 0;t < tt;t++) {
+			
+			int n = sc.nextInt();
+			
+			int[] arr = new int[n];
+			
+			for(int i = 0;i < n;i++) {
+				
+				arr[i] = sc.nextInt();
+				
+			}
+			
+			System.out.println(arrayGamePoint(arr, 0, arr.length-1));
+			
+		}
+		
+		sc.close();
+		
+	}
+	
+	static int arrayGamePoint(int[] arr, int s, int e) {
+		
+		if(s == e) {
+			
+			return 0;
+			
+		}
+		
+		long tot = 0l;
+		for(int i = s;i <= e;i++) {
+			
+			tot += arr[i];
+			
+		}
+		
+		long ls = 0l;
+		
+		int pos = s;
+		
+		int l = 0;
+		
+		for(int i = s; i < e;i++) {
+			
+			ls += arr[i];
+			
+			if(ls == tot-ls) {
+				
+				int x = arrayGamePoint(arr, s, i);
+				
+				if(x > l) {
+					
+					pos = i;
+					l = x;
+					
+				}
+				
+			}
+			
+		}
+		
+		int r = arrayGamePoint(arr, pos+1, e);
+					
+		return 1 + (l > r ? l : r);
+		
+	}
+
+}

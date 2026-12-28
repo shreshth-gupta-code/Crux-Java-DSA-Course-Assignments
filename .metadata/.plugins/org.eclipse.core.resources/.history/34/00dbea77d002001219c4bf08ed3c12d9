@@ -1,0 +1,36 @@
+package assignment_6;
+
+import java.util.Scanner;
+
+public class Singleinengineeringcollege {
+
+	public static void main(String[] args) {
+
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int[] log = new int[n];
+		for(int i = 0; i < n; i++) {
+			log[i] = sc.nextInt();
+		}
+		int x = sc.nextInt();
+		int max = log[0];
+		for(int i = 1; i < n; i++) {
+			max = Math.max(max, log[i]);
+		}
+		System.out.println(maxHeight(log, x, max));
+		sc.close();
+		
+	}
+	
+	static int maxHeight(int[] log, int x, int mh) {
+		int tl = 0;
+		for(int i = 0; i < log.length; i++) {
+			tl += log[i] - mh >= 0 ? log[i] - mh : 0;
+		}
+		if(tl >= x) {
+			return mh;
+		}
+		return maxHeight(log, x, mh-1);
+	}
+
+}
