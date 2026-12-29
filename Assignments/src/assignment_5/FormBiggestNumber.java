@@ -1,6 +1,5 @@
 package assignment_5;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class FormBiggestNumber {
@@ -15,7 +14,7 @@ public class FormBiggestNumber {
 			for(int i = 0; i<m;i++) {
 				a[i] = sc.next();
 			}
-			System.out.println();
+			
 		}
 		sc.close();
 	}
