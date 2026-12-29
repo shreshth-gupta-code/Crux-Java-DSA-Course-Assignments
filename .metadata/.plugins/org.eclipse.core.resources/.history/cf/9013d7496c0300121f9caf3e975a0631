@@ -1,0 +1,43 @@
+package assignment_5;
+
+import java.util.Scanner;
+
+public class FormBiggestNumber {
+	
+	static String finalans = "";
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		int t = sc.nextInt();
+		while(t-- > 0) {
+			int m = sc.nextInt();
+			String[] a = new String[m];
+			for(int i = 0; i<m;i++) {
+				a[i] = sc.next();
+			}
+			boolean[] visited = new boolean[m];
+			biggestNumber(a, visited, "", 0);
+			System.out.println(finalans);
+		}
+		sc.close();
+	}
+
+	private static void biggestNumber(String[] a, boolean[] visited, String ans, int i) {
+		// TODO Auto-generated method stub
+		if(i == a.length) {
+			if(finalans.compareTo(ans) < 0) {
+				finalans = ans;
+				return;
+			}
+		}
+		for(int j = 0; j < a.length; j++) {
+			if(!visited[j]) {
+				visited[j] = true;
+				biggestNumber(a, visited, ans+a[j], i+1);
+				visited[j] = false;
+			}
+		}
+	}
+
+}
